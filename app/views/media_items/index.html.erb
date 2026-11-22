@@ -1,0 +1,24 @@
+<%= turbo_stream_from "media_items" %>
+
+<main class="container">
+  <h1>Media Hub</h1>
+  <p>Cole a URL de um vídeo e escolha o formato.</p>
+
+  <% if @media_item.errors.any? %>
+    <ul class="errors">
+      <% @media_item.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <%= form_with model: @media_item, class: "download-form" do |form| %>
+    <%= form.url_field :url, placeholder: "https://www.youtube.com/watch?v=...", required: true %>
+    <%= form.select :format, MediaItem::FORMATS.map { |f| [f.upcase, f] } %>
+    <%= form.submit "Baixar" %>
+  <% end %>
+
+  <div id="media_items">
+    <%= render @media_items %>
+  </div>
+</main>

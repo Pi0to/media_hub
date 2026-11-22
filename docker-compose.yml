@@ -1,0 +1,17 @@
+services:
+  media_hub:
+    build: .
+    image: media_hub:latest
+    container_name: media_hub
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+      SOLID_QUEUE_IN_PUMA: "true"
+      FORCE_SSL: "false"
+    volumes:
+      - media_hub_storage:/rails/storage
+
+volumes:
+  media_hub_storage:
