@@ -1,0 +1,3 @@
+media.seudominio.com.br {
+    reverse_proxy media_hub:80
+}
