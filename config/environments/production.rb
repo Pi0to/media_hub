@@ -87,4 +87,6 @@ Rails.application.configure do
   #
   # Skip DNS rebinding protection for the default health check endpoint.
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+  config.assume_ssl = ENV["FORCE_SSL"] == "true"
+  config.force_ssl  = ENV["FORCE_SSL"] == "false"
 end
