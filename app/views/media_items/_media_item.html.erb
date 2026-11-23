@@ -1,25 +1,40 @@
-<%= tag.article id: dom_id(media_item), class: ["media-item", "is-#{media_item.status}"] do %>
-  <div class="media-item__head">
-    <strong class="media-item__title"><%= media_item.title.presence || media_item.url %></strong>
-    <span class="badge"><%= media_item.format.upcase %></span>
+<div id="<%= dom_id media_item %>" class="media-item-card">
+  <div class="media-top">
+    <div class="media-info">
+      <div class="media-title" title="<%= media_item.title.presence || media_item.url %>">
+        <%= media_item.title.presence || media_item.url %>
+      </div>
+
+      <div class="media-meta">
+        <span class="badge badge-format"><%= media_item.format %></span>
+        <span class="badge badge-<%= media_item.status %>"><%= media_item.status %></span>
+        <span style="color: var(--text-muted);">#<%= media_item.id %></span>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <% if media_item.completed? && media_item.file.attached? %>
+        <%= link_to "⬇ Baixar",
+              rails_blob_path(media_item.file, disposition: "attachment"),
+              class: "btn-download",
+              data: { turbo: false } %>
+      <% end %>
+
+      <%= button_to "×",
+            media_item_path(media_item),
+            method: :delete,
+            class: "btn-danger-icon",
+            title: "Remover item" %>
+    </div>
   </div>
 
-  <% if media_item.pending? || media_item.processing? %>
-    <div class="progress">
-      <progress value="<%= media_item.progress %>" max="100"></progress>
-      <span><%= media_item.progress %>%</span>
+  <% if media_item.processing? || media_item.pending? %>
+    <% pct = media_item.progress || 0 %>
+    <div class="progress-wrapper">
+      <div class="progress-track">
+        <div class="progress-fill" style="width: <%= pct %>%;"></div>
+      </div>
+      <span class="progress-pct"><%= pct %>%</span>
     </div>
-    <small><%= media_item.pending? ? "Na fila…" : "Baixando e convertendo…" %></small>
-
-  <% elsif media_item.completed? && media_item.file.attached? %>
-    <%= link_to "⬇ Baixar #{media_item.format.upcase}",
-                rails_blob_path(media_item.file, disposition: "attachment"),
-                class: "button", data: { turbo: false } %>
-
-  <% elsif media_item.failed? %>
-    <p class="error">Não foi possível baixar este vídeo. Confira a URL e tente de novo.</p>
   <% end %>
-
-  <%= button_to "Excluir", media_item, method: :delete,
-                form: { data: { turbo_confirm: "Excluir este item?" } } %>
-<% end %>
+</div>

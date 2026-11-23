@@ -1,24 +1,40 @@
 <%= turbo_stream_from "media_items" %>
 
-<main class="container">
-  <h1>Media Hub</h1>
-  <p>Cole a URL de um vídeo e escolha o formato.</p>
-
-  <% if @media_item.errors.any? %>
-    <ul class="errors">
-      <% @media_item.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-    </ul>
-  <% end %>
-
-  <%= form_with model: @media_item, class: "download-form" do |form| %>
-    <%= form.url_field :url, placeholder: "https://www.youtube.com/watch?v=...", required: true %>
-    <%= form.select :format, MediaItem::FORMATS.map { |f| [f.upcase, f] } %>
-    <%= form.submit "Baixar" %>
-  <% end %>
-
-  <div id="media_items">
-    <%= render @media_items %>
+<section class="hud-card command-deck">
+  <div class="deck-header">
+    <h1 class="deck-title">
+      <span style="color: var(--accent-cyan);">⚡</span>
+      Extrator & Conversor de Mídia
+    </h1>
+    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+      ENGINE: YT-DLP + FFMPEG
+    </span>
   </div>
-</main>
+
+  <%= form_with(model: MediaItem.new, url: media_items_path, class: "command-form") do |f| %>
+    <%= f.url_field :url,
+          placeholder: "Cole a URL do vídeo ou áudio aqui...",
+          required: true,
+          class: "hud-input" %>
+
+    <%= f.select :format,
+          [["🎬 Vídeo MP4", "mp4"], ["🎧 Áudio MP3", "mp3"]],
+          {},
+          class: "hud-select" %>
+
+    <%= f.submit "Processar", class: "btn-primary" %>
+  <% end %>
+</section>
+
+<section>
+  <div class="queue-header">
+    <span class="queue-title">// Fila de Processamento ao Vivo</span>
+    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+      TURBO STREAMS ATIVO
+    </span>
+  </div>
+
+  <div id="media_items" class="media-list">
+    <%= render @media_items.order(created_at: :desc) %>
+  </div>
+</section>
