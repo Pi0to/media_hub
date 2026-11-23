@@ -14,18 +14,13 @@ services:
       - media_hub_storage:/rails/storage
 
   caddy:
-    image: caddy:2
-    container_name: caddy
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on:
-      - media_hub
+      image: caddy:2
+      container_name: caddy
+      ports:
+        - "1234:1234"
+      volumes:
+        - ./Caddyfile:/etc/caddy/Caddyfile
+      restart: unless-stopped
 
 volumes:
   media_hub_storage:
