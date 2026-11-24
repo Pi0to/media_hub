@@ -19,8 +19,8 @@ class MediaItem < ApplicationRecord
   validate  :url_must_be_http, if: -> { url.present? }
 
   after_create_commit  :enqueue_processing
-  after_update_commit  -> { broadcast_replace_to "media_items" }
-  after_destroy_commit -> { broadcast_remove_to "media_items" }
+  after_update_commit  -> { broadcast_replace_to "media_items_#{visitor_token}" }
+  after_destroy_commit -> { broadcast_remove_to "media_items_#{visitor_token}" }
 
   def audio? = format == "mp3"
 

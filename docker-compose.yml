@@ -20,6 +20,8 @@ services:
         - "1234:1234"
       volumes:
         - ./Caddyfile:/etc/caddy/Caddyfile
+        - caddy_data:/data
+        - caddy_config:/config
       restart: unless-stopped
 
 volumes:

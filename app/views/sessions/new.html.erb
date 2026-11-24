@@ -1,11 +1,35 @@
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
-<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+<div class="login-wrapper">
+  <div class="hud-card">
+    <div class="login-header">
+      <span class="login-tag">// Autenticação Necessária</span>
+      <h1 class="login-title">Acesso ao Servidor</h1>
+    </div>
 
-<%= form_with url: session_path do |form| %>
-  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
-  <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
-  <%= form.submit "Sign in" %>
-<% end %>
-<br>
+    <%= form_with url: session_path, method: :post, data: { turbo: false } do |form| %>
+      <div class="form-group">
+        <%= form.label :email_address, "Identificação (E-mail)", class: "form-label" %>
+        <%= form.email_field :email_address,
+              required: true,
+              autofocus: true,
+              autocomplete: "username",
+              placeholder: "admin@pioto.tech",
+              value: params[:email_address],
+              class: "hud-input" %>
+      </div>
 
-<%= link_to "Forgot password?", new_password_path %>
+      <div class="form-group">
+        <%= form.label :password, "Chave de Acesso", class: "form-label" %>
+        <%= form.password_field :password,
+              required: true,
+              autocomplete: "current-password",
+              placeholder: "••••••••••••",
+              maxlength: 72,
+              class: "hud-input" %>
+      </div>
+
+      <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">
+        Iniciar Sessão →
+      </button>
+    <% end %>
+  </div>
+</div>
